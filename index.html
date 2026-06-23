@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MET Listening · Áudio Real + 20 Questões 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f9fe 0%, #e9f0f8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 860px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 30px 28px;
+            box-shadow: 0 20px 40px rgba(0, 20, 40, 0.15), 0 8px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #2b6e9f;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        h1 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #2b6e9f;
+            margin-left: auto;
+            background: #d4e3f5;
+            padding: 6px 16px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffffcc;
+            padding: 12px 20px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            gap: 10px;
+        }
+
+        .badge {
+            background: #1f4e7a;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #1f3a57;
+        }
+
+        .timer-box span {
+            background: #0b2b4a;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-feature-settings: "tnum";
+            font-size: 1.2rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 36px;
+            padding: 28px 28px 32px;
+            margin: 12px 0 24px;
+            box-shadow: 0 8px 24px rgba(0, 30, 60, 0.08);
+            border: 1px solid #e7f0fa;
+            transition: 0.15s;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #2b5c8a;
+            font-weight: 500;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #0b1f33;
+            padding: 8px 4px 18px 4px;
+            border-bottom: 1px dashed #c7dcee;
+        }
+
+        .audio-sim {
+            background: #e3eefa;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #103450;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 16px 0 20px;
+            flex-wrap: wrap;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #b7d0ea;
+        }
+
+        .audio-sim:hover {
+            background: #d4e6fc;
+            transform: scale(1.01);
+        }
+
+        .audio-sim .play-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .audio-sim .progress-sim {
+            background: #b7cee7;
+            height: 6px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 60px;
+            position: relative;
+        }
+
+        .audio-sim .progress-sim .fill {
+            background: #1f5a8a;
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0 16px;
+        }
+
+        .option-item {
+            background: #f6faff;
+            border: 1.5px solid #d7e5f5;
+            border-radius: 40px;
+            padding: 14px 22px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 500;
+            color: #103450;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .option-item:hover {
+            background: #e2efff;
+            border-color: #2b6e9f;
+            transform: scale(1.01);
+        }
+
+        .option-item.selected {
+            background: #cbe2fe;
+            border-color: #1f5a8a;
+            box-shadow: 0 0 0 2px #1f5a8a40;
+        }
+
+        .option-item.correct-show {
+            background: #b1e6c6;
+            border-color: #0f7b3a;
+        }
+
+        .option-item.wrong-show {
+            background: #fcd1d1;
+            border-color: #b13e3e;
+        }
+
+        .option-prefix {
+            background: #b7cee7;
+            color: #0b2b4a;
+            border-radius: 40px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .btn {
+            background: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1b3d5e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #c6daf0;
+            transition: all 0.15s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: #1f5a8a;
+            border: 1px solid #1f5a8a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 80, 130, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #13406a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(26, 80, 130, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #266094;
+            color: #1b3d5e;
+        }
+
+        .btn-outline:hover {
+            background: #dae8fa;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(0.3);
+        }
+
+        .feedback {
+            background: #edf4fc;
+            border-radius: 40px;
+            padding: 16px 24px;
+            margin: 20px 0 0;
+            font-weight: 450;
+            color: #16415e;
+            border-left: 6px solid #1f5a8a;
+        }
+
+        .feedback strong {
+            color: #0b2b4a;
+        }
+
+        .score-area {
+            display: flex;
+            gap: 22px;
+            background: #f2f8ff;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            align-items: center;
+        }
+
+        .score-area span {
+            background: #0b2b4a;
+            color: white;
+            padding: 2px 16px;
+            border-radius: 30px;
+            margin-left: 6px;
+        }
+
+        .tips-box {
+            background: #e7f0fa;
+            border-radius: 28px;
+            padding: 18px 24px;
+            margin: 16px 0 0;
+            border-left: 6px solid #f1b24a;
+            font-size: 0.95rem;
+            color: #1b3d5e;
+        }
+
+        .tips-box strong {
+            color: #0b2b4a;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .tips-box ul {
+            padding-left: 22px;
+            margin: 6px 0;
+        }
+
+        .tips-box ul li {
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #777;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border-top: 1px solid #d0dcee;
+            padding-top: 24px;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        footer a {
+            color: #1f5a8a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn {
+                justify-content: center;
+            }
+            .score-area {
+                justify-content: center;
+            }
+            .audio-sim {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>
+            🎧 MET Listening · Áudio Real
+            <small>2026 · 20 questões + voz</small>
+        </h1>
+
+        <div class="top-bar">
+            <div class="badge">🔊 Áudio com voz</div>
+            <div class="timer-box">
+                ⏱️ <span id="timerDisplay">00:35</span>
+            </div>
+            <div class="score-area">
+                🎯 <span id="scoreDisplay">0</span>
+            </div>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="flashcard" id="flashcardContainer">
+            <div class="question-header">
+                <span id="questionCounter">Pergunta 1 / 20</span>
+                <span id="questionType">🎧 Listening Part 1</span>
+            </div>
+            <div class="question-text" id="questionText">
+                Carregando pergunta...
+            </div>
+
+            <!-- Áudio com VOZ REAL (Speech Synthesis) -->
+            <div class="audio-sim" id="audioSimContainer">
+                <span class="play-icon" id="audioPlayIcon">▶️</span>
+                <span id="audioSimText">Clique para ouvir o áudio</span>
+                <span style="font-size:0.8rem; color:#2b5c8a;" id="audioDuration">0:35</span>
+                <div class="progress-sim">
+                    <div class="fill" id="audioProgressFill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="options-grid" id="optionsContainer">
+                <!-- opções injetadas via JS -->
+            </div>
+
+            <div id="feedbackArea" class="feedback" style="display: none;">
+                <strong id="feedbackTitle">✅ Correto!</strong> <span id="feedbackDetail">Explicação aqui.</span>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-outline" id="newQuestionBtn" title="Próxima pergunta aleatória">🔄 Próxima</button>
+                <button class="btn btn-primary" id="revealAnswerBtn">💡 Revelar resposta</button>
+                <button class="btn btn-outline" id="resetStatsBtn">↺ Reiniciar</button>
+            </div>
+        </div>
+
+        <!-- Dicas -->
+        <div class="tips-box">
+            <strong>🎯 Dicas para o Listening MET 2026</strong>
+            <ul>
+                <li><strong>Antecipe o conteúdo:</strong> leia as perguntas <em>antes</em> do áudio começar.</li>
+                <li><strong>Ouça o todo, não cada palavra:</strong> foque no sentido geral e tom do falante.</li>
+                <li><strong>Cuidado com distrações:</strong> falantes podem mudar de ideia – anote mentalmente.</li>
+                <li><strong>Pratique com sotaques:</strong> o MET usa inglês americano, britânico e australiano.</li>
+                <li><strong>Gerencie seu tempo:</strong> você tem cerca de 35 segundos por pergunta.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+        <span class="copyright">© English VClass • Edson D'Aguiar</span>
+        • Agende Aulas <a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- 20 QUESTÕES COM TEXTO PARA SPEECH ----------
+            const questionsBank = [{
+                id: 1,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Woman: You should buy the concert tickets online right now, they are selling fast. Man: Are you sure? Woman: Yes, I just checked the website.',
+                question: 'What does the woman suggest the man do about the concert tickets?',
+                options: ['Buy them online right now', 'Wait for a better price', 'Ask his friend for a discount',
+                    'Go to the box office tomorrow'
+                ],
+                correct: 0,
+                explanation: 'Ela diz: "You should book them immediately, they are selling fast."'
+            }, {
+                id: 2,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Student: I am worried about my history class. Professor: Why? Student: I missed the first assignment deadline. Professor: You should talk to me after class.',
+                question: 'Why is the student worried about the history class?',
+                options: ['The professor is too strict', 'He missed the first assignment',
+                    'He does not have the textbook', 'The class is too early'
+                ],
+                correct: 1,
+                explanation: 'Ele menciona: "I didn’t submit the first paper."'
+            }, {
+                id: 3,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Man: Hello, I would like to reserve a table for four at 8 p.m. Restaurant: Certainly, sir. What is your name?',
+                question: 'Why does the man call the restaurant?',
+                options: ['To cancel a reservation', 'To book a table for four', 'To ask about the menu',
+                    'To complain about the service'
+                ],
+                correct: 1,
+                explanation: 'Ele diz: "I would like to reserve a table for four at 8 p.m."'
+            }, {
+                id: 4,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Woman: I can drop you off at your place, it is on my way. Man: Really? That would be great. Thanks!',
+                question: 'What does the woman offer to do?',
+                options: ['Drive the man home', 'Lend him her car', 'Call a taxi for him',
+                    'Wait for the bus with him'
+                ],
+                correct: 0,
+                explanation: 'Ela diz: "I can drop you off at your place."'
+            }, {
+                id: 5,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Librarian: You have an overdue fine of five dollars, please pay before borrowing. Student: Oh, I forgot. I will pay now.',
+                question: 'What does the librarian tell the student?',
+                options: ['The book is checked out', 'He can borrow it for 2 weeks', 'He has a late fine',
+                    'The book is in the reference section'
+                ],
+                correct: 2,
+                explanation: 'Ela diz: "You have an overdue fine of $5."'
+            }, {
+                id: 6,
+                part: 'Part 1 (diálogo curto)',
+                audioText: 'Man: The reviews for this hotel are excellent, especially the location. Woman: Great, let us book it then.',
+                question: 'What does the man think about the hotel?',
+                options: ['It is too expensive', 'It has good reviews', 'It is fully booked',
+                    'It is far from the beach'
+                ],
+                correct: 1,
+                explanation: 'Ele comenta: "The reviews are excellent."'
+            }, {
+                id: 7,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Interviewer: What is the main focus of your new project? Architect: We are using sustainable materials, recycled wood and solar panels. It is an eco-friendly design.',
+                question: 'What is the main focus of the architect’s new project?',
+                options: ['Sustainable materials', 'Affordable housing', 'Historic renovation', 'Urban parks'],
+                correct: 0,
+                explanation: 'Ela enfatiza o uso de materiais recicláveis e eficiência energética.'
+            }, {
+                id: 8,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Speaker 1: The bus system is terrible. Speaker 2: Why? Speaker 1: The schedules are irregular, especially on weekends. You never know when the bus will come.',
+                question: 'According to the speakers, what is the biggest problem with the bus system?',
+                options: ['High fares', 'Limited routes', 'Old buses', 'Irregular schedules'],
+                correct: 3,
+                explanation: 'Eles reclamam que os horários são imprevisíveis.'
+            }, {
+                id: 9,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Professor: Your research is good, but you should read additional articles to strengthen your literature review. Student: I will do that, professor.',
+                question: 'What does the professor suggest the student do?',
+                options: ['Change her research topic', 'Interview more participants', 'Read additional articles',
+                    'Extend her deadline'
+                ],
+                correct: 2,
+                explanation: 'O professor recomenda artigos recentes.'
+            }, {
+                id: 10,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Employer: In our company, we look for people who collaborate well. Teamwork is the most important quality we value.',
+                question: 'What quality does the employer value most?',
+                options: ['Creativity', 'Experience', 'Teamwork', 'Punctuality'],
+                correct: 2,
+                explanation: 'O empregador repete: "we look for people who collaborate well."'
+            }, {
+                id: 11,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Couple: We need to stay within our budget for the renovation, it is very tight. Contractor: I understand. Let me give you a cost estimate.',
+                question: 'What is the couple’s main concern about the renovation?',
+                options: ['The cost', 'The time it will take', 'Finding a contractor', 'Choosing the right paint'],
+                correct: 0,
+                explanation: 'Eles repetem: "We need to stay within our budget."'
+            }, {
+                id: 12,
+                part: 'Part 2 (conversa longa)',
+                audioText: 'Psychologist: In small doses, stress can actually improve focus and performance. It is not always harmful. It can be positive.',
+                question: 'What does the psychologist say about stress?',
+                options: ['It is always harmful', 'It can be positive', 'It is unavoidable', 'It affects memory'],
+                correct: 1,
+                explanation: 'Ela explica: "In small doses, stress can improve focus."'
+            }, {
+                id: 13,
+                part: 'Part 3 (monólogo)',
+                audioText: 'Today I want to talk about processed foods. They are often high in sodium and added sugars. This is a major health concern.',
+                question: 'What does the speaker say about processed foods?',
+                options: ['They are often high in sodium', 'They are cheaper than fresh food',
+                    'They have a long shelf life', 'They are environmentally friendly'
+                ],
+                correct: 0,
+                explanation: 'O palestrante cita que alimentos processados contêm alto teor de sódio.'
+            }, {
+                id: 14,
+                part: 'Part 3 (monólogo)',
+                audioText: 'The new AI regulation may be too vague to be effective. I am skeptical about its real impact on the industry.',
+                question: 'What is the speaker’s attitude toward the new AI regulation?',
+                options: ['Supportive', 'Skeptical', 'Neutral', 'Enthusiastic'],
+                correct: 1,
+                explanation: 'Ele expressa dúvidas: "I am skeptical."'
+            }, {
+                id: 15,
+                part: 'Part 3 (monólogo)',
+                audioText: 'Our museum is unique because we offer interactive exhibits with augmented reality. Visitors can touch and play with the art.',
+                question: 'What is special about the museum’s collection?',
+                options: ['It has modern art', 'It is the largest in the region', 'It focuses on local history',
+                    'It includes interactive exhibits'
+                ],
+                correct: 3,
+                explanation: 'O guia destaca a experiência interativa com realidade aumentada.'
+            }, {
+                id: 16,
+                part: 'Part 3 (monólogo)',
+                audioText: 'The main cause of rising sea levels is the melting of polar ice caps. As global temperatures rise, glaciers are retreating rapidly.',
+                question: 'What is the main cause of rising sea levels according to the speaker?',
+                options: ['Melting ice caps', 'Ocean currents', 'Industrial pollution', 'Deforestation'],
+                correct: 0,
+                explanation: 'Ele explica que o derretimento das calotas polares é o principal fator.'
+            }, {
+                id: 17,
+                part: 'Part 3 (monólogo)',
+                audioText: 'For a successful startup, the team is what makes or breaks the company. A strong, committed team is more important than the idea itself.',
+                question: 'What does the speaker say is the key to a successful startup?',
+                options: ['A large investment', 'A unique product', 'A solid business plan', 'A strong team'],
+                correct: 3,
+                explanation: 'Ele afirma: "The team is what makes or breaks a startup."'
+            }, {
+                id: 18,
+                part: 'Part 3 (monólogo)',
+                audioText: 'Coral reefs are under threat from rising ocean temperatures. This causes coral bleaching, which kills the reefs.',
+                question: 'What is the main threat to coral reefs mentioned?',
+                options: ['Overfishing', 'Plastic pollution', 'Rising temperatures', 'Tourism'],
+                correct: 2,
+                explanation: 'O documentário foca no branqueamento dos corais devido ao aquecimento global.'
+            }, {
+                id: 19,
+                part: 'Part 3 (monólogo)',
+                audioText: 'My latest book was inspired by my own journey through the Amazon rainforest. I spent six months living with indigenous tribes.',
+                question: 'What inspired the writer’s latest book?',
+                options: ['A personal experience', 'A historical event', 'A dream', 'Another author’s work'],
+                correct: 0,
+                explanation: 'Ele revela: "The book was inspired by my own journey."'
+            }, {
+                id: 20,
+                part: 'Part 3 (monólogo)',
+                audioText: 'To improve emotional intelligence, start with daily mindfulness meditation. This will help you become more aware of your own emotions.',
+                question: 'What is the speaker’s main advice for improving emotional intelligence?',
+                options: ['Practice mindfulness', 'Read more books', 'Travel frequently', 'Avoid conflicts'],
+                correct: 0,
+                explanation: 'Ele sugere: "Start with daily meditation."'
+            }];
+
+            // ---------- ESTADO ----------
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let answered = false;
+            let selectedOptionIndex = -1;
+            let timerInterval = null;
+            let seconds = 35;
+            let audioInterval = null;
+            let audioProgress = 0;
+            let isAudioPlaying = false;
+            let currentUtterance = null;
+            let speechSynth = window.speechSynthesis;
+
+            // DOM
+            const questionCounter = document.getElementById('questionCounter');
+            const questionType = document.getElementById('questionType');
+            const questionText = document.getElementById('questionText');
+            const audioSimText = document.getElementById('audioSimText');
+            const audioDuration = document.getElementById('audioDuration');
+            const audioProgressFill = document.getElementById('audioProgressFill');
+            const audioPlayIcon = document.getElementById('audioPlayIcon');
+            const audioSimContainer = document.getElementById('audioSimContainer');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const feedbackArea = document.getElementById('feedbackArea');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const newQuestionBtn = document.getElementById('newQuestionBtn');
+            const revealBtn = document.getElementById('revealAnswerBtn');
+            const resetBtn = document.getElementById('resetStatsBtn');
+
+            // ---------- FUNÇÕES ----------
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            let shuffledQuestions = shuffleArray([...questionsBank]);
+
+            // ---------- ÁUDIO COM SPEECH SYNTHESIS ----------
+            function playAudioWithVoice(text, durationSec) {
+                if (isAudioPlaying) {
+                    // Pausar
+                    isAudioPlaying = false;
+                    audioPlayIcon.textContent = '▶️';
+                    if (audioInterval) clearInterval(audioInterval);
+                    if (speechSynth.speaking) {
+                        speechSynth.cancel();
+                    }
+                    return;
+                }
+
+                // Iniciar
+                isAudioPlaying = true;
+                audioPlayIcon.textContent = '⏸️';
+
+                // Cancela qualquer fala anterior
+                if (speechSynth.speaking) {
+                    speechSynth.cancel();
+                }
+
+                // Cria utterance
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                currentUtterance.lang = 'en-US';
+                currentUtterance.rate = 0.9;
+                currentUtterance.pitch = 1;
+
+                // Simula progresso baseado na duração estimada
+                const totalSteps = durationSec * 10;
+                let step = Math.round((audioProgress / 100) * totalSteps);
+                if (step >= totalSteps) { audioProgress = 0;
+                    step = 0; }
+
+                if (audioInterval) clearInterval(audioInterval);
+                audioInterval = setInterval(() => {
+                    step++;
+                    audioProgress = (step / totalSteps) * 100;
+                    if (audioProgress >= 100) {
+                        audioProgress = 100;
+                        audioProgressFill.style.width = '100%';
+                        clearInterval(audioInterval);
+                        audioInterval = null;
+                        isAudioPlaying = false;
+                        audioPlayIcon.textContent = '▶️';
+                        return;
+                    }
+                    audioProgressFill.style.width = audioProgress + '%';
+                }, 100);
+
+                // Quando a fala terminar, finaliza
+                currentUtterance.onend = function() {
+                    audioProgress = 100;
+                    audioProgressFill.style.width = '100%';
+                    clearInterval(audioInterval);
+                    audioInterval = null;
+                    isAudioPlaying = false;
+                    audioPlayIcon.textContent = '▶️';
+                };
+
+                currentUtterance.onerror = function() {
+                    audioProgress = 0;
+                    audioProgressFill.style.width = '0%';
+                    clearInterval(audioInterval);
+                    audioInterval = null;
+                    isAudioPlaying = false;
+                    audioPlayIcon.textContent = '▶️';
+                };
+
+                speechSynth.speak(currentUtterance);
+            }
+
+            function resetAudio() {
+                if (audioInterval) clearInterval(audioInterval);
+                audioInterval = null;
+                if (speechSynth.speaking) {
+                    speechSynth.cancel();
+                }
+                isAudioPlaying = false;
+                audioPlayIcon.textContent = '▶️';
+                audioProgress = 0;
+                audioProgressFill.style.width = '0%';
+            }
+
+            // ---------- CARREGAR PERGUNTA ----------
+            function loadQuestion(index) {
+                answered = false;
+                selectedOptionIndex = -1;
+                const q = shuffledQuestions[index];
+                if (!q) return;
+
+                questionCounter.textContent = `Pergunta ${index+1} / ${shuffledQuestions.length}`;
+                questionType.textContent = `🎧 ${q.part}`;
+                questionText.textContent = q.question;
+                audioSimText.textContent = '🔊 Clique para ouvir o áudio';
+                const dur = 35;
+                audioDuration.textContent = `0:${String(dur).padStart(2, '0')}`;
+                resetAudio();
+
+                // Opções
+                optionsContainer.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'option-item';
+                    div.dataset.index = idx;
+                    div.innerHTML = `<span class="option-prefix">${letters[idx]}</span> ${opt}`;
+                    div.addEventListener('click', () => handleOptionClick(idx));
+                    optionsContainer.appendChild(div);
+                });
+
+                feedbackArea.style.display = 'none';
+                document.querySelectorAll('.option-item').forEach(el => {
+                    el.classList.remove('selected', 'correct-show', 'wrong-show');
+                });
+
+                revealBtn.disabled = false;
+                resetTimer();
+            }
+
+            function handleOptionClick(clickedIdx) {
+                if (answered) return;
+                const items = document.querySelectorAll('.option-item');
+                items.forEach((el, i) => {
+                    el.classList.toggle('selected', i === clickedIdx);
+                });
+                selectedOptionIndex = clickedIdx;
+            }
+
+            function revealAnswer() {
+                if (answered) return;
+                const q = shuffledQuestions[currentQuestionIndex];
+                if (!q) return;
+                if (selectedOptionIndex === -1) {
+                    alert('Selecione uma opção antes de revelar.');
+                    return;
+                }
+
+                const isCorrect = (selectedOptionIndex === q.correct);
+                if (isCorrect) {
+                    score += 1;
+                    updateScore();
+                }
+
+                const items = document.querySelectorAll('.option-item');
+                items.forEach((el, i) => {
+                    el.classList.remove('selected');
+                    if (i === q.correct) el.classList.add('correct-show');
+                    else if (i === selectedOptionIndex && !isCorrect) el.classList.add('wrong-show');
+                });
+
+                feedbackArea.style.display = 'block';
+                feedbackTitle.textContent = isCorrect ? '✅ Correto!' : '❌ Incorreto';
+                feedbackDetail.textContent = q.explanation;
+
+                answered = true;
+                revealBtn.disabled = true;
+                stopTimer();
+                resetAudio();
+            }
+
+            function nextQuestion() {
+                if (currentQuestionIndex >= shuffledQuestions.length - 1) {
+                    shuffledQuestions = shuffleArray([...questionsBank]);
+                    currentQuestionIndex = 0;
+                } else {
+                    currentQuestionIndex++;
+                }
+                loadQuestion(currentQuestionIndex);
+                feedbackArea.style.display = 'none';
+                revealBtn.disabled = false;
+                resetTimer();
+                resetAudio();
+            }
+
+            function resetAll() {
+                stopTimer();
+                resetAudio();
+                shuffledQuestions = shuffleArray([...questionsBank]);
+                currentQuestionIndex = 0;
+                score = 0;
+                updateScore();
+                loadQuestion(0);
+                feedbackArea.style.display = 'none';
+                revealBtn.disabled = false;
+                resetTimer();
+            }
+
+            function updateScore() {
+                scoreDisplay.textContent = score;
+            }
+
+            // ---------- TIMER ----------
+            function resetTimer() {
+                stopTimer();
+                seconds = 35;
+                timerDisplay.textContent = '00:35';
+                startTimer();
+            }
+
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    seconds--;
+                    if (seconds <= 0) {
+                        seconds = 0;
+                        timerDisplay.textContent = '00:00';
+                        stopTimer();
+                        if (!answered && selectedOptionIndex !== -1) {
+                            revealAnswer();
+                        } else if (!answered) {
+                            alert('⏰ Tempo esgotado! Clique em "Revelar resposta".');
+                        }
+                    } else {
+                        const mins = Math.floor(seconds / 60);
+                        const secs = seconds % 60;
+                        timerDisplay.textContent =
+                        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    }
+                }, 1000);
+            }
+
+            function stopTimer() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }
+
+            // ---------- EVENTO ÁUDIO ----------
+            audioSimContainer.addEventListener('click', function() {
+                const q = shuffledQuestions[currentQuestionIndex];
+                if (!q) return;
+                // Se já está tocando, pausa
+                if (isAudioPlaying) {
+                    playAudioWithVoice('', 0); // Isso vai pausar
+                    return;
+                }
+                // Toca o áudio com o texto da questão
+                const audioText = q.audioText || q.question;
+                playAudioWithVoice(audioText, 35);
+            });
+
+            // ---------- INIT ----------
+            function init() {
+                currentQuestionIndex = 0;
+                loadQuestion(0);
+                updateScore();
+                newQuestionBtn.addEventListener('click', nextQuestion);
+                revealBtn.addEventListener('click', revealAnswer);
+                resetBtn.addEventListener('click', resetAll);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
